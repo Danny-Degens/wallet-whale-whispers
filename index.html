@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wallet Whale Whispers</title>
+    <meta
+      name="description"
+      content="Track notable wallet behavior and turn fresh onchain movements into short degen narratives."
+    />
+    <meta name="author" content="Danny Degens" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="backdrop backdrop-one"></div>
+    <div class="backdrop backdrop-two"></div>
+
+    <main class="shell">
+      <section class="hero card">
+        <p class="eyebrow">Onchain whisper feed</p>
+        <h1>Wallet Whale Whispers</h1>
+        <p class="lede">
+          Track notable wallet behavior and turn fresh onchain movements into short AI-style degen narratives about
+          what smart money might be signaling.
+        </p>
+        <div class="hero-stats">
+          <div>
+            <span class="stat-label">Signal mode</span>
+            <strong id="signalMode">Accumulation bias</strong>
+          </div>
+          <div>
+            <span class="stat-label">Freshness</span>
+            <strong id="freshness">12m ago</strong>
+          </div>
+          <div>
+            <span class="stat-label">Narrative</span>
+            <strong id="narrativeTone">Cautious degen</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <div class="card controls">
+          <label for="walletInput">Wallet or alert label</label>
+          <input
+            id="walletInput"
+            type="text"
+            value="0xBEEF...WHALE"
+            placeholder="0x..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="button-row">
+            <button id="generateBtn" type="button">Generate whisper</button>
+            <button id="refreshBtn" type="button" class="secondary">Refresh feed</button>
+          </div>
+          <p class="hint">Pure client-side mock feed. No wallet connection, no backend, no build step.</p>
+        </div>
+
+        <div class="card feed">
+          <div class="section-head">
+            <h2>Fresh movement</h2>
+            <span id="lastUpdated">Just now</span>
+          </div>
+          <article class="movement">
+            <div class="movement-grid">
+              <div>
+                <span class="movement-label">Asset</span>
+                <strong id="assetName">ETH</strong>
+              </div>
+              <div>
+                <span class="movement-label">Action</span>
+                <strong id="movementAction">Added to stack</strong>
+              </div>
+              <div>
+                <span class="movement-label">Size</span>
+                <strong id="movementSize">2,480 ETH</strong>
+              </div>
+              <div>
+                <span class="movement-label">Flow</span>
+                <strong id="movementFlow">Exchange outflow</strong>
+              </div>
+            </div>
+            <p id="movementNarrative" class="narrative"></p>
+          </article>
+          <div class="tags" id="signalTags"></div>
+        </div>
+      </section>
+
+      <section class="card timeline">
+        <div class="section-head">
+          <h2>Wallet tape</h2>
+          <span>Recent degen takes</span>
+        </div>
+        <div id="tape" class="tape"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
